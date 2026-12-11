@@ -163,18 +163,37 @@ function initBuilder(){
   var f1=el("text",{x:450,y:224,"text-anchor":"middle"},fl);f1.textContent="Hockey 85\u00d7200 ft";f1.style.fill="#001D42";
   var f2=el("text",{x:450,y:262,"text-anchor":"middle"},fl);f2.textContent="Basketball 94\u00d750 ft";f2.style.fill="#8A5F10";
   var f3=el("text",{x:450,y:300,"text-anchor":"middle"},fl);f3.textContent="League-approved synthetic ice";f3.style.fill="#44546B";f3.style.fontWeight="600";
+  /* benches: north long side, split by the center red line; penalty boxes: south long side, each on its own team's side of the line */
+  el("rect",{x:326,y:119,width:114,height:30,rx:6,fill:"#C6D2E4",stroke:"#001D42","stroke-width":3},fl);
+  el("rect",{x:460,y:119,width:114,height:30,rx:6,fill:"#C6D2E4",stroke:"#001D42","stroke-width":3},fl);
+  el("rect",{x:445,y:116,width:10,height:48,rx:3,fill:"#001D42"},fl);
+  el("rect",{x:352,y:352,width:72,height:28,rx:6,fill:"#F6E3E4",stroke:"#B7474F","stroke-width":3},fl);
+  el("rect",{x:476,y:352,width:72,height:28,rx:6,fill:"#F6E3E4",stroke:"#B7474F","stroke-width":3},fl);
+  /* covered tunnels: one lane per team, locker room trailer to its own bench (drawn under the locker trailers) */
+  function tunnel(d){
+    var g=el("g",{"class":"tunnel","aria-hidden":"true","pointer-events":"none"},svg);
+    el("path",{d:d,fill:"none",stroke:"#001D42","stroke-width":13,"stroke-linejoin":"round"},g);
+    el("path",{d:d,fill:"none",stroke:"#CE9C45","stroke-width":9,"stroke-linejoin":"round"},g);
+    el("path",{d:d,fill:"none",stroke:"#001D42","stroke-width":9,"stroke-linejoin":"round","stroke-dasharray":"3 9","stroke-opacity":.4},g);
+  }
+  tunnel("M56 130 V91 H514 V120");
+  tunnel("M70 342 H111 V107 H386 V120");
   /* grandstands */
   var coreN=[1,2],coreS=[1];
   [0,1,2,3].forEach(function(i){
     var isCoreN=coreN.indexOf(i)>=0,isCoreS=coreS.indexOf(i)>=0;
-    if(isCoreN)trailer("grand",X[i],12,W,72,"Grandstand","412 seats");
+    if(isCoreN){
+      var gs=trailer("grand",X[i],12,W,72,"Grandstand","412 seats"),tm=i===1?"Home":"Away";
+      el("rect",{x:X[i]+38,y:-12,width:84,height:30,rx:15,fill:"#CE9C45",stroke:"#001D42","stroke-width":3},gs);
+      var tt=el("text",{x:X[i]+80,y:4,"text-anchor":"middle","dominant-baseline":"central"},gs);tt.textContent=tm;tt.style.fill="#001D42";
+    }
     else{ghost(X[i],12,W,72);trailer("grand",X[i],12,W,72,"Grandstand","412 seats",true)}
     if(isCoreS)trailer("grand",X[i],410,W,72,"Grandstand","412 seats");
     else{ghost(X[i],410,W,72);trailer("grand",X[i],410,W,72,"Grandstand","412 seats",true)}
   });
   /* end walls */
-  trailer("locker",20,100,72,115,"Away",null,false,true);
-  trailer("locker",20,285,72,115,"Home",null,false,true);
+  trailer("locker",20,100,72,115,"",null,false,true);
+  trailer("locker",20,285,72,115,"",null,false,true);
   var g1=el("text",{x:56,y:256,"text-anchor":"middle"},svg);g1.textContent="Gate";g1.style.fill="#44546B";g1.style.fontWeight="700";
   trailer("power",808,100,72,115,"Power",null,false,true);
   trailer("video",808,285,72,115,"Video",null,false,true);
@@ -190,7 +209,7 @@ function initBuilder(){
   var ct=el("g",{"class":"tr covertag",role:"button",tabindex:"0","data-pop":"#pop-cover","data-pop-title":"Weather cover: a design need","data-excerpt":"Weather cover: +3\u20135 trucks, a design need","aria-label":"Weather cover, design need","data-t":"cover"},svg);
   el("rect",{"class":"b",x:380,y:506,width:400,height:66,rx:33,fill:"#CE9C45",stroke:"#001D42","stroke-width":3},ct);
   var ctt=el("text",{x:580,y:546,"text-anchor":"middle"},ct);ctt.textContent="Weather cover \u00b7 +3\u20135 trucks";ctt.style.fill="#001D42";
-  svg.setAttribute("viewBox","0 0 900 850");
+  svg.setAttribute("viewBox","0 -24 900 874");
   svg.setAttribute("data-mode","core");
 
   var seg=$("#modeSeg"),chips=$("#chips");
